@@ -1,4 +1,5 @@
 <script setup>
+import NeuralBackground from '@/components/NeuralBackground.vue'
 import AppNavbar from '@/components/AppNavbar.vue'
 import HeroSection from '@/components/HeroSection.vue'
 import AboutSection from '@/components/AboutSection.vue'
@@ -16,6 +17,7 @@ import AppFooter from '@/components/AppFooter.vue'
       <span class="bg-blob bg-blob--1"></span>
       <span class="bg-blob bg-blob--2"></span>
       <span class="bg-grid"></span>
+      <NeuralBackground />
     </div>
 
     <AppNavbar />
