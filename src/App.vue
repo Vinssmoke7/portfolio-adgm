@@ -56,12 +56,12 @@ import AppFooter from '@/components/AppFooter.vue'
   position: absolute;
   border-radius: 50%;
   filter: blur(120px);
-  opacity: 0.18;
+  opacity: 0.22;
   transition: opacity 0.3s ease;
 }
 
 html.app-dark .bg-blob {
-  opacity: 0.35;
+  opacity: 0.32;
 }
 
 .bg-blob--1 {
@@ -86,13 +86,13 @@ html.app-dark .bg-blob {
   background-image:
     linear-gradient(var(--border) 1px, transparent 1px),
     linear-gradient(90deg, var(--border) 1px, transparent 1px);
-  background-size: 64px 64px;
+  background-size: 56px 56px;
   opacity: 0.55;
   mask-image: radial-gradient(ellipse at 50% 0%, #000 20%, transparent 75%);
 }
 
 html.app-dark .bg-grid {
-  opacity: 0.35;
+  opacity: 0.4;
 }
 
 main {

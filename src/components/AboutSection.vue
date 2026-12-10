@@ -60,10 +60,6 @@ const { t } = useI18n()
   transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
-html.app-dark .card {
-  background: linear-gradient(160deg, rgba(24, 36, 60, 0.6), rgba(13, 20, 36, 0.6));
-}
-
 .card:hover {
   transform: translateY(-4px);
   border-color: var(--accent-soft-border);

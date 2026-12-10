@@ -48,10 +48,6 @@ const { t } = useI18n()
   transition: border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
-html.app-dark .edu {
-  background: linear-gradient(160deg, rgba(24, 36, 60, 0.6), rgba(13, 20, 36, 0.6));
-}
-
 .edu:hover {
   border-color: var(--accent-soft-border);
   box-shadow: var(--card-hover-shadow);
@@ -65,13 +61,9 @@ html.app-dark .edu {
   border-radius: 16px;
   font-size: 1.4rem;
   flex-shrink: 0;
-  color: #ffffff;
+  color: var(--accent-fg);
   background: linear-gradient(135deg, var(--accent), var(--accent-2));
   box-shadow: 0 14px 30px -14px var(--accent-glow);
-}
-
-html.app-dark .edu__icon {
-  color: #06121f;
 }
 
 .edu__body {
@@ -104,13 +96,14 @@ html.app-dark .edu__icon {
 }
 
 .edu__status {
-  font-size: 0.76rem;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
   font-weight: 700;
   padding: 0.34rem 0.8rem;
   border-radius: 999px;
-  color: #34d399;
-  border: 1px solid rgba(52, 211, 153, 0.3);
-  background: rgba(52, 211, 153, 0.08);
+  color: var(--accent);
+  border: 1px solid var(--accent-soft-border);
+  background: var(--accent-soft);
   white-space: nowrap;
 }
 

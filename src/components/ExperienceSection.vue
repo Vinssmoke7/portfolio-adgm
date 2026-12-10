@@ -62,7 +62,7 @@ const { t } = useI18n()
   top: 10px;
   bottom: 10px;
   width: 1px;
-  background: linear-gradient(180deg, var(--accent), rgba(129, 140, 248, 0.25), transparent);
+  background: linear-gradient(180deg, var(--accent-soft-border), var(--border) 75%, transparent);
 }
 
 .timeline__item {
@@ -100,10 +100,6 @@ const { t } = useI18n()
   transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
 }
 
-html.app-dark .job {
-  background: linear-gradient(160deg, rgba(24, 36, 60, 0.55), rgba(13, 20, 36, 0.55));
-}
-
 .job:hover {
   border-color: var(--accent-soft-border);
   box-shadow: var(--card-hover-shadow);
@@ -135,7 +131,8 @@ html.app-dark .job {
 }
 
 .job__period {
-  font-size: 0.78rem;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
   font-weight: 600;
   padding: 0.32rem 0.75rem;
   border-radius: 999px;
@@ -146,9 +143,9 @@ html.app-dark .job {
 }
 
 .job__period.is-current {
-  color: #34d399;
-  border-color: rgba(52, 211, 153, 0.3);
-  background: rgba(52, 211, 153, 0.08);
+  color: var(--accent);
+  border-color: var(--accent-soft-border);
+  background: var(--accent-soft);
 }
 
 .job__meta {
@@ -188,19 +185,14 @@ html.app-dark .job {
 }
 
 .job__tech li {
-  font-size: 0.74rem;
+  font-family: var(--font-mono);
+  font-size: 0.73rem;
   font-weight: 600;
   padding: 0.3rem 0.65rem;
   border-radius: 8px;
-  color: var(--accent-2);
-  background: var(--accent-soft);
-  border: 1px solid var(--accent-soft-border);
-}
-
-html.app-dark .job__tech li {
-  color: #b7c6e0;
-  background: rgba(129, 140, 248, 0.1);
-  border: 1px solid rgba(129, 140, 248, 0.18);
+  color: var(--text-2);
+  background: var(--subtle-bg);
+  border: 1px solid var(--border);
 }
 
 @media (max-width: 575px) {

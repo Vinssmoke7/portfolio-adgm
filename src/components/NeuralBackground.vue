@@ -53,26 +53,26 @@ let isReducedMotion = false
 const getThemeColors = (isDark) => {
   if (isDark) {
     return {
-      nodeColorA: new THREE.Color('#38bdf8'), // accent cyan
-      nodeColorB: new THREE.Color('#818cf8'), // accent indigo
-      nodeColorBright: new THREE.Color('#bae6fd'),
-      lineColorA: new THREE.Color('#0284c7'),
-      lineColorB: new THREE.Color('#4f46e5'),
-      pulseColor: new THREE.Color('#e0f2fe'),
-      lineAlphaBase: 0.22,
-      nodeAlpha: 0.65,
+      nodeColorA: new THREE.Color('#39d353'), // verde terminal fósforo
+      nodeColorB: new THREE.Color('#3d5245'), // gris pino técnico
+      nodeColorBright: new THREE.Color('#86efac'),
+      lineColorA: new THREE.Color('#238636'),
+      lineColorB: new THREE.Color('#2d3b32'),
+      pulseColor: new THREE.Color('#bbf7d0'),
+      lineAlphaBase: 0.16,
+      nodeAlpha: 0.48,
       blending: THREE.AdditiveBlending,
     }
   } else {
     return {
-      nodeColorA: new THREE.Color('#0284c7'),
-      nodeColorB: new THREE.Color('#4f46e5'),
-      nodeColorBright: new THREE.Color('#0369a1'),
-      lineColorA: new THREE.Color('#0284c7'),
-      lineColorB: new THREE.Color('#6366f1'),
-      pulseColor: new THREE.Color('#0284c7'),
-      lineAlphaBase: 0.16,
-      nodeAlpha: 0.5,
+      nodeColorA: new THREE.Color('#15803d'), // verde bosque técnico
+      nodeColorB: new THREE.Color('#22c55e'), // verde consola
+      nodeColorBright: new THREE.Color('#166534'),
+      lineColorA: new THREE.Color('#15803d'),
+      lineColorB: new THREE.Color('#5a6960'),
+      pulseColor: new THREE.Color('#15803d'),
+      lineAlphaBase: 0.14,
+      nodeAlpha: 0.40,
       blending: THREE.NormalBlending,
     }
   }
@@ -80,7 +80,7 @@ const getThemeColors = (isDark) => {
 
 let currentColors = getThemeColors(theme.value === 'dark')
 
-// Generador de textura circular procedural con halo fino y nítido
+// Generador de textura circular procedural con halo fino y nítido (neutro para teñir con vertexColors)
 const createGlowTexture = (isSolid = false) => {
   const canvas = document.createElement('canvas')
   canvas.width = 128
@@ -90,14 +90,14 @@ const createGlowTexture = (isSolid = false) => {
   const gradient = ctx.createRadialGradient(64, 64, 0, 64, 64, 64)
   if (isSolid) {
     gradient.addColorStop(0, 'rgba(255, 255, 255, 1)')
-    gradient.addColorStop(0.18, 'rgba(255, 255, 255, 0.9)')
-    gradient.addColorStop(0.42, 'rgba(165, 243, 252, 0.5)')
+    gradient.addColorStop(0.2, 'rgba(255, 255, 255, 0.88)')
+    gradient.addColorStop(0.45, 'rgba(255, 255, 255, 0.35)')
     gradient.addColorStop(0.8, 'rgba(255, 255, 255, 0)')
   } else {
     gradient.addColorStop(0, 'rgba(255, 255, 255, 1)')
-    gradient.addColorStop(0.2, 'rgba(125, 211, 252, 0.75)')
-    gradient.addColorStop(0.45, 'rgba(99, 102, 241, 0.25)')
-    gradient.addColorStop(0.8, 'rgba(15, 23, 42, 0)')
+    gradient.addColorStop(0.22, 'rgba(255, 255, 255, 0.65)')
+    gradient.addColorStop(0.5, 'rgba(255, 255, 255, 0.18)')
+    gradient.addColorStop(0.82, 'rgba(255, 255, 255, 0)')
   }
 
   ctx.fillStyle = gradient
@@ -249,7 +249,7 @@ const initScene = () => {
     map: pulseTexture,
     transparent: true,
     opacity: 0.9,
-    blending: THREE.AdditiveBlending,
+    blending: currentColors.blending,
     depthWrite: false,
   })
 

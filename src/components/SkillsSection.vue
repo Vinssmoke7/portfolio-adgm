@@ -41,10 +41,6 @@ const { t } = useI18n()
   transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
-html.app-dark .skill {
-  background: linear-gradient(160deg, rgba(24, 36, 60, 0.55), rgba(13, 20, 36, 0.55));
-}
-
 .skill:hover {
   transform: translateY(-4px);
   border-color: var(--accent-soft-border);
@@ -90,7 +86,8 @@ html.app-dark .skill {
 }
 
 .skill__list li {
-  font-size: 0.79rem;
+  font-family: var(--font-mono);
+  font-size: 0.77rem;
   font-weight: 500;
   padding: 0.35rem 0.7rem;
   border-radius: 8px;
@@ -98,11 +95,6 @@ html.app-dark .skill {
   background: var(--subtle-bg);
   border: 1px solid var(--border);
   transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
-}
-
-html.app-dark .skill__list li {
-  color: #c3d0e6;
-  background: rgba(255, 255, 255, 0.045);
 }
 
 .skill__list li:hover {

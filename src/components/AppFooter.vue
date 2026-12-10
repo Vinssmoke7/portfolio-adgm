@@ -36,10 +36,6 @@ const year = new Date().getFullYear()
   backdrop-filter: blur(10px);
 }
 
-html.app-dark .footer {
-  background: rgba(9, 14, 26, 0.6);
-}
-
 .footer__inner {
   display: flex;
   flex-wrap: wrap;

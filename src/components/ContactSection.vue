@@ -73,10 +73,6 @@ const cards = [
   transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
 }
 
-html.app-dark .contact {
-  background: linear-gradient(160deg, rgba(24, 36, 60, 0.55), rgba(13, 20, 36, 0.55));
-}
-
 a.contact:hover {
   transform: translateY(-3px);
   border-color: var(--accent-soft-border);
@@ -149,14 +145,10 @@ a.contact:hover .contact__arrow {
   font-size: 0.95rem;
   font-weight: 700;
   text-decoration: none;
-  color: #ffffff;
+  color: var(--accent-fg);
   background: linear-gradient(135deg, var(--accent), var(--accent-2));
   box-shadow: 0 16px 36px -16px var(--accent-glow);
   transition: transform 0.22s ease, box-shadow 0.22s ease;
-}
-
-html.app-dark .btn-cta {
-  color: #06121f;
 }
 
 .btn-cta:hover {

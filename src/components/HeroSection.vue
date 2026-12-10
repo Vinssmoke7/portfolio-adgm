@@ -93,7 +93,8 @@ FastAPI · Django · PostgreSQL
   border: 1px solid var(--accent-soft-border);
   background: var(--accent-soft);
   color: var(--accent);
-  font-size: 0.8rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
   font-weight: 600;
   letter-spacing: 0.01em;
   margin-bottom: 1.6rem;
@@ -103,15 +104,15 @@ FastAPI · Django · PostgreSQL
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #34d399;
-  box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.7);
+  background: var(--accent);
+  box-shadow: 0 0 0 0 var(--accent-glow);
   animation: pulse 2s infinite;
 }
 
 @keyframes pulse {
-  0% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.6); }
-  70% { box-shadow: 0 0 0 10px rgba(52, 211, 153, 0); }
-  100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0); }
+  0% { box-shadow: 0 0 0 0 var(--accent-glow); }
+  70% { box-shadow: 0 0 0 10px transparent; }
+  100% { box-shadow: 0 0 0 0 transparent; }
 }
 
 /* Título */
@@ -133,16 +134,10 @@ FastAPI · Django · PostgreSQL
   font-size: clamp(2.5rem, 7vw, 4.4rem);
   font-weight: 800;
   letter-spacing: -0.035em;
-  background: linear-gradient(120deg, #0f172a 15%, var(--accent) 55%, var(--accent-2) 95%);
+  background: linear-gradient(120deg, var(--text) 15%, var(--accent) 55%, var(--accent-2) 95%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-}
-
-html.app-dark .hero__name {
-  background: linear-gradient(120deg, #ffffff 15%, var(--accent) 55%, var(--accent-2) 95%);
-  -webkit-background-clip: text;
-  background-clip: text;
 }
 
 .hero__role {
@@ -202,13 +197,9 @@ html.app-dark .hero__name {
 }
 
 .btn--primary {
-  color: #ffffff;
+  color: var(--accent-fg);
   background: linear-gradient(135deg, var(--accent), var(--accent-2));
   box-shadow: 0 12px 30px -12px var(--accent-glow);
-}
-
-html.app-dark .btn--primary {
-  color: #06121f;
 }
 
 .btn--primary:hover {
@@ -223,11 +214,11 @@ html.app-dark .btn--primary {
   color: var(--text);
   border-color: var(--border);
   background: var(--surface);
-  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  box-shadow: 0 1px 2px rgba(17, 24, 20, 0.04);
 }
 
 html.app-dark .btn--ghost {
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--subtle-bg);
   box-shadow: none;
 }
 
@@ -270,18 +261,18 @@ html.app-dark .btn--ghost {
 
 /* Terminal */
 .terminal {
-  border-radius: 16px;
-  border: 1px solid var(--border-strong);
-  background: linear-gradient(160deg, #182235 0%, #0d1527 100%);
-  box-shadow: 0 24px 50px -20px rgba(15, 23, 42, 0.25), 0 0 0 1px rgba(255, 255, 255, 0.05) inset;
+  border-radius: var(--radius);
+  border: 1px solid var(--terminal-border);
+  background: var(--terminal-bg);
+  box-shadow: 0 24px 50px -20px rgba(17, 24, 20, 0.25), 0 0 0 1px rgba(255, 255, 255, 0.04) inset;
   overflow: hidden;
   backdrop-filter: blur(10px);
 }
 
 html.app-dark .terminal {
-  border-color: var(--border);
-  background: linear-gradient(160deg, rgba(18, 27, 46, 0.95), rgba(13, 20, 36, 0.95));
-  box-shadow: 0 40px 80px -40px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(255, 255, 255, 0.02) inset;
+  border-color: var(--border-strong);
+  background: var(--terminal-bg);
+  box-shadow: 0 24px 50px -30px rgba(0, 0, 0, 0.85);
 }
 
 .terminal__bar {
@@ -289,8 +280,8 @@ html.app-dark .terminal {
   align-items: center;
   gap: 0.45rem;
   padding: 0.75rem 1rem;
-  border-bottom: 1px solid var(--border);
-  background: rgba(255, 255, 255, 0.02);
+  border-bottom: 1px solid var(--terminal-border);
+  background: var(--terminal-header-bg);
 }
 
 .dot {
@@ -306,23 +297,23 @@ html.app-dark .terminal {
   margin-left: auto;
   font-size: 0.72rem;
   color: var(--muted);
-  font-family: ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  font-family: var(--font-mono);
 }
 
 .terminal__body {
   margin: 0;
   padding: 1.3rem 1.4rem;
-  font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+  font-family: var(--font-mono);
   font-size: 0.84rem;
   line-height: 1.85;
-  color: #cbd5e1;
+  color: var(--terminal-text);
   white-space: pre-wrap;
   word-break: break-word;
 }
 
-.c-prompt { color: #38bdf8; font-weight: 700; }
-.c-ok { color: #34d399; }
-.c-cursor { animation: blink 1.1s step-end infinite; color: #38bdf8; }
+.c-prompt { color: var(--terminal-accent); font-weight: 700; }
+.c-ok { color: var(--terminal-accent); }
+.c-cursor { animation: blink 1.1s step-end infinite; color: var(--terminal-accent); }
 
 @keyframes blink {
   0%, 100% { opacity: 1; }

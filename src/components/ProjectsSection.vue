@@ -4,12 +4,12 @@ import { useI18n } from '@/i18n'
 const { t } = useI18n()
 
 const GRADIENTS = {
-  sky: 'linear-gradient(135deg, #38bdf8, #6366f1)',
-  violet: 'linear-gradient(135deg, #a78bfa, #ec4899)',
-  emerald: 'linear-gradient(135deg, #34d399, #0ea5e9)',
-  amber: 'linear-gradient(135deg, #fbbf24, #f97316)',
-  rose: 'linear-gradient(135deg, #fb7185, #a855f7)',
-  teal: 'linear-gradient(135deg, #2dd4bf, #22d3ee)',
+  sky: 'linear-gradient(135deg, #15803d, #22c55e)',
+  violet: 'linear-gradient(135deg, #166534, #10b981)',
+  emerald: 'linear-gradient(135deg, #15803d, #4ade80)',
+  amber: 'linear-gradient(135deg, #16a34a, #84cc16)',
+  rose: 'linear-gradient(135deg, #14532d, #22c55e)',
+  teal: 'linear-gradient(135deg, #047857, #34d399)',
 }
 </script>
 
@@ -91,6 +91,7 @@ const GRADIENTS = {
   border-radius: var(--radius);
   border: 1px solid var(--border);
   background: var(--card-bg);
+  box-shadow: var(--card-shadow);
   overflow: hidden;
   transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
 }
@@ -123,14 +124,14 @@ const GRADIENTS = {
   top: -110px;
   right: -110px;
   background: var(--p-grad);
-  opacity: 0.10;
+  opacity: 0.12;
   filter: blur(40px);
   pointer-events: none;
   transition: opacity 0.3s ease;
 }
 
 .project:hover .project__glow {
-  opacity: 0.20;
+  opacity: 0.22;
 }
 
 .project__head {
@@ -147,12 +148,13 @@ const GRADIENTS = {
   height: 46px;
   border-radius: 13px;
   font-size: 1.05rem;
-  color: #06121f;
+  color: var(--accent-fg);
   background: var(--p-grad);
   box-shadow: 0 12px 28px -12px var(--accent-glow);
 }
 
 .project__year {
+  font-family: var(--font-mono);
   font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.08em;
@@ -186,13 +188,14 @@ const GRADIENTS = {
 }
 
 .project__tech li {
+  font-family: var(--font-mono);
   font-size: 0.72rem;
   font-weight: 600;
   padding: 0.28rem 0.6rem;
   border-radius: 7px;
-  color: var(--accent);
-  background: var(--accent-soft);
-  border: 1px solid var(--accent-soft-border);
+  color: var(--text-2);
+  background: var(--subtle-bg);
+  border: 1px solid var(--border);
 }
 
 .project__foot {

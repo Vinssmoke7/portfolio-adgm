@@ -153,9 +153,10 @@ onUnmounted(() => window.removeEventListener('scroll', onScroll))
   width: 38px;
   height: 38px;
   border-radius: 11px;
+  font-family: var(--font-mono);
   font-weight: 800;
   font-size: 0.82rem;
-  color: #06121f;
+  color: var(--accent-fg);
   background: linear-gradient(135deg, var(--accent), var(--accent-2));
   box-shadow: 0 6px 20px -6px var(--accent-glow);
 }
