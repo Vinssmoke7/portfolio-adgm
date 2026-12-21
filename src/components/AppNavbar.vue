@@ -1,5 +1,5 @@
 <script setup>
-import { ref, onMounted, onUnmounted } from 'vue'
+import { ref, computed, onMounted, onUnmounted } from 'vue'
 import Menu from 'primevue/menu'
 import { useI18n } from '@/i18n'
 import { useTheme } from '@/composables/useTheme'
@@ -21,7 +21,11 @@ const links = [
   { id: 'contacto', key: 'nav.contact' },
 ]
 
-const cvUrl = `${import.meta.env.BASE_URL}cv/Andres-Godoy-CV.pdf`
+const cvFiles = {
+  es: 'Andres-Godoy-CV.pdf',
+  en: 'CV_Andres_Godoy_Full_Stack_Developer_EN.pdf',
+}
+const cvUrl = computed(() => `${import.meta.env.BASE_URL}cv/${cvFiles[locale.value] ?? cvFiles.es}`)
 
 const isOpen = ref(false)
 const isScrolled = ref(false)

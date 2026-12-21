@@ -5,6 +5,7 @@ import en from './en'
 const messages = { es, en }
 
 const saved = typeof localStorage !== 'undefined' ? localStorage.getItem('locale') : null
+console.log(navigator.language)
 const browser = typeof navigator !== 'undefined' && navigator.language?.startsWith('en') ? 'en' : 'es'
 
 const state = reactive({
